@@ -1,0 +1,14 @@
+services:
+  helpdesk-php:
+    build: .
+    container_name: helpdesk-php-vibe
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8085:80"
+    volumes:
+      - ./database:/var/www/html/database
+    healthcheck:
+      test: ["CMD-SHELL", "php -r 'exit(@file_get_contents(\"http://127.0.0.1/health.php\") ? 0 : 1);'"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
